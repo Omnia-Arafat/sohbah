@@ -38,7 +38,7 @@ type RawTrack = {
   duration_weeks: number;
   is_active: boolean;
   display_order: number;
-  track_weeks: { is_published: boolean; cohort_id: string | null }[] | null;
+  track_weeks: { week_number: number; is_published: boolean; cohort_id: string | null }[] | null;
   track_cohorts:
     | {
         id: string;
@@ -61,7 +61,7 @@ export async function listTracks(academyId: string): Promise<TrackRow[] | null> 
     .from("tracks" as never)
     .select(
       "id, name_ar, scope_ar, duration_weeks, is_active, display_order, " +
-        "track_weeks(is_published, cohort_id), " +
+        "track_weeks(week_number, is_published, cohort_id), " +
         "track_cohorts(id, name_ar, status, max_students, teacher_id, track_enrollments(status))",
     )
     .eq("academy_id" as never, academyId as never)
@@ -76,11 +76,14 @@ export async function listTracks(academyId: string): Promise<TrackRow[] | null> 
   const rows = (data ?? []) as unknown as RawTrack[];
 
   return rows.map((row) => {
-    // Only the track's own shared schedule counts towards "entered": a
-    // cohort override is an extra version of a week, not another week.
-    const publishedWeeks = (row.track_weeks ?? []).filter(
-      (w) => w.cohort_id === null && w.is_published,
-    ).length;
+    // A week counts once, whether it was published on the track's shared
+    // schedule or on a cohort's own: schedules are now written per cohort, and
+    // counting only the shared ones showed a running track as empty.
+    const publishedWeeks = new Set(
+      (row.track_weeks ?? [])
+        .filter((w) => w.is_published)
+        .map((w) => w.week_number),
+    ).size;
 
     const cohorts: TrackCohortRow[] = (row.track_cohorts ?? [])
       .filter((c) => c.status !== "finished")
