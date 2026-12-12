@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BackLink } from "@/components/back-link";
 import { PrintButton } from "@/app/[locale]/[academy]/admin/reports/print/print-button";
 import { requireStaffSession } from "@/lib/auth/dal";
+import { canSupervise } from "@/lib/auth/roles";
+import { MarkAllDone, ToggleDone } from "./fix-recitation";
 import { getAcademyContext } from "@/lib/academy-context";
 import { fullStudentName } from "@/lib/student-name";
 import { createClient } from "@/lib/supabase/server";
@@ -35,6 +37,7 @@ export async function generateMetadata({ params }: Pick<PageProps, "params">): P
 
 type Line = {
   key: string;
+  attendanceId: string | null;
   name: string;
   joinedAt: string | null;
   status: "recited" | "notRecited" | "absent";
@@ -56,7 +59,7 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
   const t = await getTranslations("sessionReport");
 
   const { circle: circleId, date } = await searchParams;
-  await requireStaffSession(`/${academySlug}/dashboard`);
+  const session = await requireStaffSession(`/${academySlug}/dashboard`);
 
   const academy = await getAcademyContext(academySlug);
   if (!academy || !circleId || !UUID.test(circleId) || !date || !ISO_DATE.test(date)) notFound();
@@ -64,7 +67,7 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
   const supabase = await createClient();
   const { data: circle } = await supabase
     .from("circles")
-    .select("id, name, academy_id, timezone")
+    .select("id, name, academy_id, timezone, teacher_id")
     .eq("id", circleId)
     .eq("academy_id", academy.id)
     .maybeSingle();
@@ -73,7 +76,7 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
   const [attendance, cohortsResult] = await Promise.all([
     supabase
       .from("attendance_records")
-      .select("student_id, joined_at, queue_order, recitation_status, students(name, father_name)")
+      .select("id, student_id, joined_at, queue_order, recitation_status, students(name, father_name)")
       .eq("circle_id", circle.id)
       .eq("session_date", date)
       .order("queue_order"),
@@ -91,6 +94,7 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
 
   const cohorts = (cohortsResult.data ?? []) as unknown as CohortRow[];
   const records = (attendance.data ?? []) as unknown as {
+    id: string;
     student_id: string;
     joined_at: string | null;
     recitation_status: string;
@@ -112,6 +116,7 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
   const lines: Line[] = [
     ...records.map((r) => ({
       key: r.student_id,
+      attendanceId: r.id,
       name: fullStudentName(r.students?.name ?? "", r.students?.father_name),
       joinedAt: r.joined_at,
       status: (r.recitation_status === "done" ? "recited" : "notRecited") as Line["status"],
@@ -123,6 +128,7 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
         .filter((e) => (e.status === "active" || e.status === "warned") && !came.has(e.student_id))
         .map((e) => ({
           key: e.student_id,
+          attendanceId: null,
           name: fullStudentName(e.students?.name ?? "", e.students?.father_name),
           joinedAt: null,
           status: "absent" as const,
@@ -189,6 +195,11 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
     timeStyle: "short",
   }).format(new Date());
 
+  // Same rule as `attendance_update_owner_or_supervisor`: the circle's own
+  // معلمة, or anyone who supervises. The database enforces it; this only
+  // decides whether to show the controls.
+  const canFix = circle.teacher_id === session.teacher.id || canSupervise(session.teacher);
+
   const count = (s: Line["status"]) => lines.filter((l) => l.status === s).length;
   const cohortName = new Map(cohorts.map((c) => [c.id, `${c.tracks?.name_ar ?? ""} · ${c.name_ar}`]));
   const academyName = ar ? academy.name_ar : academy.name_en;
@@ -203,6 +214,22 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <BackLink href={`/${academySlug}/dashboard/circle/${circle.id}`}>{t("back")}</BackLink>
         <div className="flex flex-wrap items-center gap-3">
+          <form method="get" className="flex items-center gap-2">
+            <input type="hidden" name="circle" value={circle.id} />
+            <label className="text-sm text-muted-foreground" htmlFor="report-date">
+              {t("fix.day")}
+            </label>
+            <input
+              id="report-date"
+              type="date"
+              name="date"
+              defaultValue={date}
+              className="rounded-lg border border-border-subtle bg-surface px-2 py-1 text-sm"
+            />
+            <button type="submit" className="btn-secondary text-sm">
+              {t("fix.go")}
+            </button>
+          </form>
           <span className="text-sm text-muted-foreground">{t("howToSave")}</span>
           <PrintButton label={t("download")} />
         </div>
@@ -245,6 +272,10 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
         )}
       </section>
 
+      {canFix && (
+        <MarkAllDone circleId={circle.id} date={date} pending={count("notRecited")} />
+      )}
+
       {lines.length === 0 ? (
         <p className="card text-muted-foreground">{t("empty")}</p>
       ) : (
@@ -268,6 +299,9 @@ export default async function SessionReportPage({ params, searchParams }: PagePr
                 </td>
                 <td className={`px-2 py-2 font-bold ${statusClass[line.status]}`}>
                   {t(`statuses.${line.status}`)}
+                  {canFix && line.attendanceId && line.status !== "absent" && (
+                    <ToggleDone attendanceId={line.attendanceId} done={line.status === "recited"} />
+                  )}
                 </td>
                 {anyMarks && (
                   <td className="px-2 py-2 tabular-nums">

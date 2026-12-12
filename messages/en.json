@@ -2612,6 +2612,16 @@
     "open": "Session report",
     "openHint": "Today’s attendance and recitation, to print or save as PDF.",
     "excused": "Excused",
-    "excusedFor": "Excused: {reason}"
+    "excusedFor": "Excused: {reason}",
+    "fix": {
+      "day": "Date",
+      "go": "Open",
+      "pending": "{count, plural, one{# student came but her turn was never ended} other{# students came but their turns were never ended}} — if «end turn» was forgotten, fix it here.",
+      "markAll": "Mark all as done",
+      "confirmAll": "Mark {count} students as done for this day?",
+      "markDone": "Done",
+      "undo": "Undo",
+      "error": "Could not save. Try again."
+    }
   }
 }
