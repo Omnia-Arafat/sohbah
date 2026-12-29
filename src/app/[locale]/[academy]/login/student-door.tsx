@@ -37,7 +37,7 @@ export function StudentDoor({
   */
   useEffect(() => {
     const me = getMe(key);
-    if (me && !hasStudentCookie()) {
+    if (me && !me.staffSide && !hasStudentCookie()) {
       writeStudentCookie(me);
       router.replace(target);
       router.refresh();

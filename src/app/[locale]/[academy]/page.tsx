@@ -174,10 +174,9 @@ export default async function AcademyHome({ params, searchParams }: AcademyHomeP
     It is brand green, not gold. Gold means "happening now" and nothing else;
     the moment a second thing wears it, it stops meaning that.
   */
-  const nowMinutes = minutesNow(academyTimezone(remaining));
   const next =
     live.length === 0
-      ? remaining.find((entry) => toMinutes(entry.startTime) >= nowMinutes) ?? null
+      ? remaining.find((entry) => toMinutes(entry.startTime) >= minutesNow(entry.timezone)) ?? null
       : null;
 
   const dayNames = (circleId: string) =>
@@ -557,14 +556,4 @@ function minutesNow(timezone: string): number {
 function toMinutes(time: string): number {
   const [hours, minutes] = time.split(":");
   return Number(hours) * 60 + Number(minutes);
-}
-
-/**
- * The timezone to read "now" in: the one today's circles actually use.
- *
- * Almost all of them share one, so the first is right; the fallback matters
- * only when today has no circles at all, and then nothing is being compared.
- */
-function academyTimezone(entries: { timezone: string }[]): string {
-  return entries[0]?.timezone ?? "UTC";
 }

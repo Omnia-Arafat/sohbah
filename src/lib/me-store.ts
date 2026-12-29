@@ -29,6 +29,12 @@ export type Me = {
   phone: string;
   /** Stored so client components can show gendered Arabic text without a DB round-trip. */
   genderCategory: "male" | "female";
+  /**
+   * The student side of a signed-in معلمة, not a student who signed in. It
+   * never opens the site by itself: when her staff session ends she is asked
+   * to sign in, rather than quietly becoming a student.
+   */
+  staffSide?: boolean;
 };
 
 const cache = new Map<string, Me | null>();
@@ -87,7 +93,7 @@ export function setMe(key: string, value: Me) {
   } catch {
     // Non-fatal: the page works, it just will not remember her next time.
   }
-  writeStudentCookie(value);
+  writeStudentCookie(value.staffSide ? null : value);
   listeners.forEach((listener) => listener());
 }
 

@@ -143,7 +143,7 @@ export async function teacherSignIn(
 
   if (!teacher?.is_active) {
     // Do not leave a usable session lying around for an unapproved account.
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     return { status: "failed", values, reason: "pending" };
   }
 

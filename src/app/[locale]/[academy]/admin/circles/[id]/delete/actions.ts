@@ -3,7 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { getTeacherSession, isActiveTeacher } from "@/lib/auth/dal";
+import { getActionSession, isActiveTeacher } from "@/lib/auth/dal";
 import { getAcademyBySlug } from "@/lib/academy-dal";
 import { getLocale, getTranslations } from "next-intl/server";
 
@@ -19,7 +19,7 @@ export async function deleteCircle(
   const circleId = formData.get("circleId") as string;
   const academySlug = formData.get("academySlug") as string;
 
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!isActiveTeacher(session) || session.teacher.role !== "admin") {
     return { status: "error", message: t("unauthorized") };
   }

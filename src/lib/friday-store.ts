@@ -115,7 +115,7 @@ export async function detectFridayWho(
     // Fall through to the student.
   }
   const me = getMe(meKey(academySlug));
-  return me ? { kind: "student", studentId: me.studentId, phone: me.phone } : null;
+  return me && !me.staffSide ? { kind: "student", studentId: me.studentId, phone: me.phone } : null;
 }
 
 /**

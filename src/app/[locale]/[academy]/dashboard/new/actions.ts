@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
-import { isActiveTeacher, getTeacherSession } from "@/lib/auth/dal";
+import { isActiveTeacher, getActionSession } from "@/lib/auth/dal";
 import { canSupervise } from "@/lib/auth/roles";
 import type { CircleType, GenderCategory } from "@/lib/database.types";
 import { normalizeSessionLink } from "@/lib/circle-link";
@@ -94,7 +94,7 @@ export async function createCircle(
     return { status: "failed", values, reason: "notConfigured" };
   }
 
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!isActiveTeacher(session)) {
     return { status: "failed", values, reason: "forbidden" };
   }

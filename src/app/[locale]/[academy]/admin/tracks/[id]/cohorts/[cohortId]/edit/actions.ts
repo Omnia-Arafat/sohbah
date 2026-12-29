@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { getTeacherSession, isActiveTeacher } from "@/lib/auth/dal";
+import { getActionSession, isActiveTeacher } from "@/lib/auth/dal";
 import { canSupervise } from "@/lib/auth/roles";
 import { getAcademyBySlug } from "@/lib/academy-dal";
 import { createClient } from "@/lib/supabase/server";
@@ -35,7 +35,7 @@ export async function updateCohort(
   const maxStudentsRaw = String(formData.get("maxStudents") ?? "").trim();
   const status = String(formData.get("status") ?? "");
 
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!session || !isActiveTeacher(session) || !canSupervise(session.teacher)) {
     return { error: "notAuthorized" };
   }

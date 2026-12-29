@@ -10,6 +10,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { LanguageToggle } from "@/components/language-toggle";
 import { SideNav } from "@/components/side-nav";
 import { StaffAccountMenu } from "@/components/staff-account-menu";
+import { StaffSideGuard } from "@/components/staff-side-guard";
 import { StudentHeaderAccount } from "@/components/student-header-account";
 import { STUDENT_COOKIE } from "@/lib/student-cookie";
 import { Link } from "@/i18n/navigation";
@@ -77,6 +78,7 @@ export default async function AcademyLayout({
 
   return (
     <>
+      {teacher && <StaffSideGuard academySlug={academySlug} />}
       {teacher && (
         <SideNav
           academySlug={academySlug}

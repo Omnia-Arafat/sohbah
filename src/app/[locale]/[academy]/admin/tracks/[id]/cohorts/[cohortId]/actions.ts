@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getTeacherSession, isActiveTeacher } from "@/lib/auth/dal";
+import { getActionSession, isActiveTeacher } from "@/lib/auth/dal";
 import { canSupervise } from "@/lib/auth/roles";
 import { getAcademyBySlug } from "@/lib/academy-dal";
 import { createClient } from "@/lib/supabase/server";
@@ -34,7 +34,7 @@ export async function addStudents(
   const cohortId = String(formData.get("cohortId") ?? "");
   const studentIds = formData.getAll("studentIds").map(String).filter(Boolean);
 
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!session || !isActiveTeacher(session) || !canSupervise(session.teacher)) {
     return { error: "notAuthorized", added: 0 };
   }
@@ -142,7 +142,7 @@ export async function removeStudent(formData: FormData): Promise<void> {
   const cohortId = String(formData.get("cohortId") ?? "");
   const enrolmentId = String(formData.get("enrolmentId") ?? "");
 
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!session || !isActiveTeacher(session) || !canSupervise(session.teacher)) {
     return;
   }

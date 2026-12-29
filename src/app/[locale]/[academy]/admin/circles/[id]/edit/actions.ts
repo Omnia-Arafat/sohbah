@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { isActiveTeacher, getTeacherSession } from "@/lib/auth/dal";
+import { isActiveTeacher, getActionSession } from "@/lib/auth/dal";
 import { canEditAnyCircle } from "@/lib/auth/roles";
 import type { GenderCategory } from "@/lib/database.types";
 import { normalizeSessionLink } from "@/lib/circle-link";
@@ -45,7 +45,7 @@ export async function updateCircle(
   // same rule is written as `circles_update_own_or_supervisor` in the database,
   // which is what actually refuses the write — this check is here so the user
   // gets a clear message instead of a save that quietly changes nothing.
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!isActiveTeacher(session)) {
     return { status: "error", message: "unauthorized" };
   }

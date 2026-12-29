@@ -34,7 +34,7 @@ export function StudentHeaderAccount({
     () => (signedIn ? "pending" : null),
   );
 
-  if (me) return <AccountMenu academySlug={academySlug} meKeyName={key} me={me} />;
+  if (me && (me === "pending" || !me.staffSide)) return <AccountMenu academySlug={academySlug} meKeyName={key} me={me} />;
 
   return (
     <Link

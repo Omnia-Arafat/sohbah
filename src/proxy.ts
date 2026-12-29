@@ -1,6 +1,6 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { routing, type Locale } from "@/i18n/routing";
 import { STUDENT_COOKIE } from "@/lib/student-cookie";
 
@@ -105,24 +105,38 @@ function hasStudentCookie(request: NextRequest) {
  * `getClaims()` verifies the JWT locally against the project's cached JWKS
  * and only talks to Supabase Auth when the token has expired and needs
  * refreshing; `getUser()` made that round trip on every page view.
+ *
+ * Runs BEFORE the response is built and writes the new cookies onto the
+ * request as well: the page rendered by this same request must read the new
+ * token, not present the refresh token that was just spent.
  */
-function refreshSupabaseSession(request: NextRequest, response: NextResponse) {
+async function refreshSupabaseSession(request: NextRequest) {
+  const refreshed: { name: string; value: string; options: CookieOptions }[] = [];
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return null;
+  if (!url || !key) return refreshed;
 
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (cookiesToSet) => {
-        cookiesToSet.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options),
-        );
+        cookiesToSet.forEach((cookie) => {
+          if (cookie.value) request.cookies.set(cookie.name, cookie.value);
+          else request.cookies.delete(cookie.name);
+          refreshed.push(cookie);
+        });
       },
     },
   });
 
-  return supabase.auth.getClaims();
+  // A failure here is not the end of the visit: the page asks again and says
+  // so if it still cannot tell who she is.
+  try {
+    await supabase.auth.getClaims();
+  } catch (error) {
+    console.error("proxy session refresh failed", error);
+  }
+  return refreshed;
 }
 
 export default async function proxy(request: NextRequest) {
@@ -156,8 +170,9 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  const refreshed = hasAuthCookie(request) ? await refreshSupabaseSession(request) : [];
   const response = handleI18n(request);
-  if (hasAuthCookie(request)) await refreshSupabaseSession(request, response);
+  refreshed.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
   return response;
 }
 

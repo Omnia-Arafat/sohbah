@@ -1,6 +1,6 @@
 "use server";
 
-import { getTeacherSession, isActiveTeacher } from "@/lib/auth/dal";
+import { getActionSession, isActiveTeacher } from "@/lib/auth/dal";
 import type { Me } from "@/lib/me-store";
 import { createClient } from "@/lib/supabase/server";
 
@@ -18,7 +18,7 @@ import { createClient } from "@/lib/supabase/server";
 export async function staffAsStudent(): Promise<
   { ok: true; me: Me } | { ok: false; reason: "notStaff" | "staffPhoneMissing" | "generic" }
 > {
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!isActiveTeacher(session)) return { ok: false, reason: "notStaff" };
 
   const supabase = await createClient();

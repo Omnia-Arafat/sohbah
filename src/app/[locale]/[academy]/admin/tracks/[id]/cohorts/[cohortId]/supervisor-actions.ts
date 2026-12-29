@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getAcademyBySlug } from "@/lib/academy-dal";
-import { getTeacherSession, isActiveTeacher, isAdmin } from "@/lib/auth/dal";
+import { getActionSession, isActiveTeacher, isAdmin } from "@/lib/auth/dal";
 import { canSupervise } from "@/lib/auth/roles";
 import {
   credentialEmail,
@@ -63,7 +63,7 @@ export async function assignCohortSupervisor(
   const cohortId = String(formData.get("cohortId") ?? "");
   const choice = String(formData.get("candidate") ?? "");
 
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!session || !isActiveTeacher(session) || !canSupervise(session.teacher)) {
     return { status: "error", message: "notAuthorized" };
   }
@@ -144,7 +144,7 @@ export async function removeCohortSupervisor(formData: FormData): Promise<void> 
   const cohortId = String(formData.get("cohortId") ?? "");
   const teacherId = String(formData.get("teacherId") ?? "");
 
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!session || !isActiveTeacher(session) || !canSupervise(session.teacher)) return;
 
   const supabase = await createClient();

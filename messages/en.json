@@ -1352,7 +1352,12 @@
     "generic": "Something went wrong. Please try again.",
     "notFound": "Page not found.",
     "notFoundBody": "That link is incorrect or no longer available.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "sessionTitle": "We couldn't confirm your account",
+    "sessionBody": "The connection dropped for a moment. Your account is fine. Please try again.",
+    "genericTitle": "Something went wrong",
+    "genericBody": "This page couldn't be opened. Please try again.",
+    "retry": "Try again"
   },
   "registerTeacher": {
     "title": "Teacher and supervisor registration",

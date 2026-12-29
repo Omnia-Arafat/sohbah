@@ -2,8 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { STUDENT_COOKIE } from "@/lib/student-cookie";
 import { createClient } from "@/lib/supabase/server";
 import type { LoginFieldErrors, LoginState } from "./state";
 
@@ -66,8 +68,12 @@ export async function signIn(
 export async function signOut(academySlug: string) {
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
-    await supabase.auth.signOut();
+    // This device only. The default signs her out of every phone she uses.
+    await supabase.auth.signOut({ scope: "local" });
   }
+
+  // Or the next page would open as the student this browser also remembers.
+  (await cookies()).delete(STUDENT_COOKIE);
 
   const locale = await getLocale();
   revalidatePath("/", "layout");

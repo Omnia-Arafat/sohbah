@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getTeacherSession, isActiveTeacher } from "@/lib/auth/dal";
+import { getActionSession, isActiveTeacher } from "@/lib/auth/dal";
 import { canSupervise } from "@/lib/auth/roles";
 import { getAcademyBySlug } from "@/lib/academy-dal";
 import { createClient } from "@/lib/supabase/server";
@@ -62,7 +62,7 @@ function cleanDay(d: ScheduleDay, i: number): ScheduleDay | string {
 }
 
 export async function applySchedule(payload: ApplyPayload): Promise<ApplyResult> {
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!session || !isActiveTeacher(session) || !canSupervise(session.teacher)) {
     return { ok: false, error: "notAuthorized" };
   }

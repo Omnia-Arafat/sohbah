@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { isActiveTeacher, getTeacherSession } from "@/lib/auth/dal";
+import { isActiveTeacher, getActionSession } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { getAcademyBySlug } from "@/lib/academy-dal";
 import type { GenderCategory } from "@/lib/database.types";
@@ -35,7 +35,7 @@ export async function updateStudent(
   }
 
   // Check authorization
-  const session = await getTeacherSession();
+  const session = await getActionSession();
   if (!isActiveTeacher(session) || session.teacher.role !== "admin") {
     return { status: "error", message: "unauthorized" };
   }
