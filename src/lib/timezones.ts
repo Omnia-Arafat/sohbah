@@ -28,4 +28,5 @@ export const TIMEZONE_OPTIONS = [
   "UTC",
 ] as const;
 
-export const DEFAULT_TIMEZONE = "Asia/Riyadh";
+/** Every circle runs on Cairo time since 2026-12-29; new ones start there too. */
+export const DEFAULT_TIMEZONE = "Africa/Cairo";

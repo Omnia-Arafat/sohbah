@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Circle, Database, ScheduleBoard } from "@/lib/database.types";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { DEFAULT_TIMEZONE } from "@/lib/timezones";
 import { mayViewerSee, type Viewer } from "@/lib/viewer";
 
 /** 0 = Sunday … 6 = Saturday, matching PostgreSQL's `dow`. */
@@ -168,7 +169,7 @@ function weekdayIn(timezone: string | undefined): number {
   const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   try {
     const short = new Intl.DateTimeFormat("en-US", {
-      timeZone: timezone || "Asia/Riyadh",
+      timeZone: timezone || DEFAULT_TIMEZONE,
       weekday: "short",
     }).format(new Date());
     const index = names.indexOf(short);
