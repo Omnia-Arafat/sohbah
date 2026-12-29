@@ -59,7 +59,7 @@ export function CircleWhen({
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${chip}`}
           >
             <Clock aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-            {time}
+            {time} {locale === "ar" ? "بتوقيت مصر" : "Cairo time"}
           </span>
         )}
       </div>

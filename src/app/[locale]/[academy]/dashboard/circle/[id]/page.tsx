@@ -262,8 +262,6 @@ export default async function TeacherSessionPage({ params }: SessionPageProps) {
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {tCircle("startsAt", { time: formatTime(circle.start_time, locale) })}
-            {" · "}
-            <span dir="ltr">{circle.timezone}</span>
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">

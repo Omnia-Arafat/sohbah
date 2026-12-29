@@ -72,6 +72,7 @@ export default async function SchedulePage({ params }: PageProps) {
           <span className="text-sm font-semibold text-muted-foreground max-sm:hidden">{t("eyebrow")}</span>
           <h1 className="text-2xl font-black sm:text-3xl">{t("title")}</h1>
           <p className="mt-1 text-sm font-semibold text-muted-foreground max-sm:hidden">{t("subtitle")}</p>
+          <p className="mt-1 text-sm font-semibold text-muted-foreground">{t("footnote")}</p>
         </div>
         {canWrite && (
           <div className="flex w-full gap-2 sm:w-auto sm:gap-2.5">

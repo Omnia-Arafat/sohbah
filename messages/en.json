@@ -261,7 +261,7 @@
       "tajweed": "Tajweed",
       "free_recitation": "Free recitation"
     },
-    "startsAt": "Starts at {time}",
+    "startsAt": "Starts at {time}, Cairo time",
     "openSession": "Open the circle",
     "openSessionHint": "You are on the list.",
     "openSessionLockedHint": "Register your name first to unlock this.",
@@ -308,7 +308,7 @@
     },
     "edit": "Edit",
     "registration": {
-      "opensAt": "Joining the queue opens at {time} — come back then.",
+      "opensAt": "Joining the queue opens at {time}, Cairo time — come back then.",
       "closed": "Joining the queue has closed for today."
     },
     "removed": {
@@ -420,7 +420,7 @@
         "sessionLink": "Session link",
         "sessionLinkHint": "Google Meet, Zoom, or Telegram. Students open it from the circle page.",
         "days": "Days",
-        "startTime": "Start time",
+        "startTime": "Start time (Cairo time)",
         "duration": "Duration in minutes",
         "timezone": "Timezone",
         "timezoneHint": "The session date is calculated in this timezone, so early-morning circles are recorded on the right day.",
@@ -638,7 +638,7 @@
       "sessionLink": "Session link",
       "sessionLinkHint": "Google Meet, Zoom, or any video conference link",
       "daysOfWeek": "Days",
-      "startTime": "Start time",
+      "startTime": "Start time (Cairo time)",
       "duration": "Duration (minutes)",
       "maxStudents": "Maximum students",
       "maxStudentsPlaceholder": "Unlimited",
@@ -922,7 +922,7 @@
         "genderBoth": "Both sections",
         "noteAr": "Note (Arabic)",
         "noteEn": "Note (English)",
-        "notePlaceholder": "e.g. all times are Cairo/Makkah time",
+        "notePlaceholder": "e.g. all times are Cairo time",
         "displayOrder": "Order",
         "displayOrderHint": "Lower numbers appear first.",
         "timeWindow": "Time window (optional)",
@@ -1409,7 +1409,7 @@
     "noBoards": "No schedule has been published yet.",
     "boardEmpty": "No active circles in this table yet.",
     "today": "Today",
-    "footnote": "Times follow each circle's own timezone.",
+    "footnote": "All times are Cairo time.",
     "eyebrow": "Sohbah schedules",
     "newTrackSchedule": "New weekly schedule",
     "trackSchedules": "Track schedules",
