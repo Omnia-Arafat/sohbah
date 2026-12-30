@@ -1,0 +1,170 @@
+[
+  {
+    "id": "02aeb606-a15f-478d-8f78-2de5ceb54907",
+    "name": "Marwa Saeed",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "22:00:00"
+  },
+  {
+    "id": "eff131fc-a6c3-448b-8652-dda263b46919",
+    "name": "أسماء إبراهيم محمد",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "19:00:00"
+  },
+  {
+    "id": "3ab3853f-d332-4d43-b4ce-ea3fda103168",
+    "name": "أمل وائل سمير الريس",
+    "type": "tajweed",
+    "timezone": "Asia/Riyadh",
+    "start_time": "10:30:00"
+  },
+  {
+    "id": "2b0ed16b-d6de-4fb0-94ee-bed0323876e7",
+    "name": "إيمان عبدالستار حسن",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "20:00:00"
+  },
+  {
+    "id": "b1199337-9873-4ce5-993a-6fd1a3ab4e21",
+    "name": "حنان سيد",
+    "type": "hadith",
+    "timezone": "Asia/Riyadh",
+    "start_time": "15:00:00"
+  },
+  {
+    "id": "fdc38678-c272-4d04-aac5-d19d6e202a0e",
+    "name": "حنان محمد عبدالغني خلف",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "20:00:00"
+  },
+  {
+    "id": "1f2c6eae-32a8-41d8-8e49-dfac316a3ac5",
+    "name": "زينب احمد محمد",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "19:00:00"
+  },
+  {
+    "id": "d23770a3-6443-4d38-aaf0-4294a84c3742",
+    "name": "سارة حسن أحمد",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "19:30:00"
+  },
+  {
+    "id": "6a7f5c69-fe68-48ba-8358-3334460a34f5",
+    "name": "شيماء جودة",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "18:00:00"
+  },
+  {
+    "id": "6cde3e1e-eff6-4758-aa9f-80282633f88d",
+    "name": "عائشة أحمد عبد الحي",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "19:00:00"
+  },
+  {
+    "id": "900aae9b-7f4e-4945-a858-4b25ce18c925",
+    "name": "فاطمة عبدالله",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "18:00:00"
+  },
+  {
+    "id": "61058795-7431-4d97-8595-7de1e5d71751",
+    "name": "فاطمة عبدالله",
+    "type": "free_recitation",
+    "timezone": "Asia/Riyadh",
+    "start_time": "10:00:00"
+  },
+  {
+    "id": "25ac0bda-442b-4651-b631-f99eaf8c021a",
+    "name": "كريمة علي",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "20:00:00"
+  },
+  {
+    "id": "cfbe8ae6-4478-4e78-b1be-907b1635189e",
+    "name": "م.سهير محروس",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "19:30:00"
+  },
+  {
+    "id": "adc5854a-7a11-4586-b28c-ec379401d214",
+    "name": "منة أحمد",
+    "type": "free_recitation",
+    "timezone": "Asia/Riyadh",
+    "start_time": "11:00:00"
+  },
+  {
+    "id": "cfdd7dbd-ebe4-46bd-9866-a78c2b0feca4",
+    "name": "مها طلال عقله الدخان",
+    "type": "free_recitation",
+    "timezone": "Asia/Riyadh",
+    "start_time": "11:00:00"
+  },
+  {
+    "id": "5de44fca-b3f3-4b3d-8bce-35d60eb1f117",
+    "name": "مها طلال عقله الدخان",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "09:00:00"
+  },
+  {
+    "id": "56475890-84ec-4a85-99b2-7b26bef7f30b",
+    "name": "ميمونة شباح",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "16:15:00"
+  },
+  {
+    "id": "ab635d26-1311-43c1-80d9-846564f06db4",
+    "name": "نبيهه محمد علي جوخب",
+    "type": "free_recitation",
+    "timezone": "Asia/Riyadh",
+    "start_time": "10:00:00"
+  },
+  {
+    "id": "b08049ea-ea2c-4896-953f-62a4d1506de0",
+    "name": "ندي مجدي عفيفي السيد",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "20:00:00"
+  },
+  {
+    "id": "6b68ae70-8897-4eee-8e33-df53e624a248",
+    "name": "نوران حسن محمد عبدالحميد",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "21:00:00"
+  },
+  {
+    "id": "435c87d1-f466-4b65-b1a6-dd8985da9a9e",
+    "name": "نوره خلف",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "13:30:00"
+  },
+  {
+    "id": "956ba4de-40a6-4709-8dfe-0cd2c5f7d59c",
+    "name": "وسام لطفي",
+    "type": "tajweed",
+    "timezone": "Asia/Riyadh",
+    "start_time": "17:15:00"
+  },
+  {
+    "id": "8be9ba57-c4c0-4b5f-9dd2-c0cc1ffa11b2",
+    "name": "ياسمين عزيز",
+    "type": "tracks",
+    "timezone": "Asia/Riyadh",
+    "start_time": "18:30:00"
+  }
+]
